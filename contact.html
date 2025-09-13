@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Contact Us</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="icon" type="image/x-icon" href="static/state_seal.png">
+</head>
+<body>
+    <header>
+        <h1>Contact Us</h1>
+        <img src="static/state_seal.png" alt="Pennsylvania State Seal" id="seal">
+        <nav>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="harrisburg.html">Capital</a></li>
+                <li><a href="pittsburgh.html">Pittsburgh</a></li>
+                <li><a href="philadelphia.html">Philadelphia</a></li>
+                <li id="contact"><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main> 
+        <section id="contact">
+            <h2>Questions? Contact Us!</h2>
+            <form onsubmit="return validateEmails(event)">
+                <div>
+                    <label for="firstName">First Name</label><br>
+                    <input type="text" name="firstName" id="firstName" value="eg. John"><br>
+                    <label for="lastName">Last Name</label><br>
+                    <input type="text" name="lastName" id="lastName" value="eg. Smith"><br>
+                    <label for="company">Company</label><br>
+                    <input type="text" name="company" id="company" value="eg. WGU"><br>
+                    <label for="phone">Phone Number</label><br>
+                    <input type="tel" name="phone" id="phone" value="eg. (123) 456-7890"><br>
+                    <label for="email">Email</label><br>
+                    <input type="email" name="email" id="email1" value="eg. john.smith@email.com"><br>
+                    <label for="email">Confirm Email</label><br>
+                    <input type="email" name="email" id="email2" value="eg. john.smith@email.com"><br>
+                    <label for="message">Message</label><br>
+                    <textarea name="message" id="message">eg. Hello, Dustin. I am writing to offer you a job based solely on how professional this website looks.</textarea>
+                    <br>
+                    <fieldset>
+                        <legend>Best Contact Time</legend>
+                        <input type="radio" name="contactTime" id="am" value="am">
+                        <label for="am">A.M.</label><br>
+                        <input type="radio" name="contactTime" id="pm" value="pm">
+                        <label for="pm">P.M.</label><br>
+                        <input type="radio" name="contactTime" id="anytime" value="anytime">
+                        <label for="anytime">Anytime</label>
+                    </fieldset>
+                    <br>
+                    <label for="contactMethod">Contact Method</label>
+                    <select name="contactMethod" id="contactMethod">
+                        <option value="phone">Phone</option>
+                        <option value="email">Email</option>
+                        <option value="text">Text</option>
+                    </select>
+                    <br>
+                    <br>
+                    <button type="submit">Submit</button>
+                    <button type="reset">Reset</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p id="copyleft">&copy; Fakecopyirght LLC. All images are from <a href="https://pixabay.com">Pixabay</a></p>
+        <p id="copyright"><a href="site_info.html">Site Info & Sources</a></p>
+    </footer>
+    <script>
+        function validateEmails(event) {
+            const email1 = document.getElementById("email1");
+            const email2 = document.getElementById("email2");
+
+            if (email1.value !== email2.value) {
+                alert("Email addresses do not match.");
+                email1.style.backgroundColor = "pink";
+                email2.style.backgroundColor = "pink";
+                event.preventDefault();
+                return false;
+            } else {
+                email1.style.backgroundColor = "";
+                email2.style.backgroundColor = "";
+                return true;
+            }
+        }
+    </script>
+</body>
